@@ -1,0 +1,334 @@
+{
+  "breitenacker-wallisellen": [
+    {
+      "file": "aparmant1",
+      "source": "Aparmant1.jpg",
+      "width": 3000,
+      "height": 1689
+    },
+    {
+      "file": "aparmant2",
+      "source": "Aparmant2.jpg",
+      "width": 5000,
+      "height": 2815
+    },
+    {
+      "file": "exterior1",
+      "source": "Exterior1.jpg",
+      "width": 4000,
+      "height": 2252
+    },
+    {
+      "file": "exterior2",
+      "source": "Exterior2.jpg",
+      "width": 4000,
+      "height": 2252
+    },
+    {
+      "file": "exterior3",
+      "source": "Exterior3.jpg",
+      "width": 4000,
+      "height": 2667
+    },
+    {
+      "file": "exterior4",
+      "source": "Exterior4.jpg",
+      "width": 4000,
+      "height": 2667
+    }
+  ],
+  "excellence-rivera-saint-tropez": [
+    {
+      "file": "exterior3",
+      "source": "Exterior3.jpg",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "exterior4",
+      "source": "Exterior4.jpg",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "exterior5",
+      "source": "Exterior5.jpg",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "file": "interior-basement-detente1",
+      "source": "Interior_Basement_Detente1.png",
+      "width": 4096,
+      "height": 3072
+    },
+    {
+      "file": "interior-ground-floor-sdb2",
+      "source": "Interior_Ground Floor_SDB2.jpg",
+      "width": 3000,
+      "height": 2251
+    },
+    {
+      "file": "interior-ground-floor-salle-a-manger",
+      "source": "Interior_Ground Floor_Salle a Manger.jpg",
+      "width": 3000,
+      "height": 1690
+    }
+  ],
+  "house-type-4-matejovce": [
+    {
+      "file": "1st-floor-bathroom2",
+      "source": "1st Floor_Bathroom2.jpg",
+      "width": 1920,
+      "height": 1440
+    },
+    {
+      "file": "1st-floor-living-room-cam1",
+      "source": "1st Floor_Living Room_cam1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "1st-floor-living-room-cam3",
+      "source": "1st Floor_Living Room_cam3.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "type-4-nv-cam-1",
+      "source": "Type 4 NV cam_1.jpg",
+      "width": 3200,
+      "height": 1800
+    },
+    {
+      "file": "type-4-nv-cam-2",
+      "source": "Type 4 NV cam_2.jpg",
+      "width": 3200,
+      "height": 1800
+    },
+    {
+      "file": "type-4-nv-cam-3",
+      "source": "Type 4 NV cam_3.jpg",
+      "width": 3200,
+      "height": 1800
+    }
+  ],
+  "villa-koh-samui": [
+    {
+      "file": "2villa-rt-cam-1",
+      "source": "2VILLA RT cam_1.png",
+      "width": 4000,
+      "height": 2250
+    },
+    {
+      "file": "2villa-rt-cam-2",
+      "source": "2VILLA RT cam_2.png",
+      "width": 4000,
+      "height": 2250
+    },
+    {
+      "file": "2villa-cam-1",
+      "source": "2VILLA cam_1.png",
+      "width": 3500,
+      "height": 2625
+    },
+    {
+      "file": "2villa-cam-2",
+      "source": "2VILLA cam_2.png",
+      "width": 3500,
+      "height": 2625
+    },
+    {
+      "file": "2villa-cam-3",
+      "source": "2VILLA cam_3.png",
+      "width": 3500,
+      "height": 2625
+    },
+    {
+      "file": "2villa-cam-4",
+      "source": "2VILLA cam_4.png",
+      "width": 3500,
+      "height": 2625
+    }
+  ],
+  "residential-building-nis": [
+    {
+      "file": "stan2",
+      "source": "Stan2.tif",
+      "width": 4963,
+      "height": 3509
+    },
+    {
+      "file": "stan2-decija-soba",
+      "source": "Stan2_Decija soba.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "stan2-dnevna-soba-cam1",
+      "source": "Stan2_Dnevna soba_cam1.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "stan2-dnevna-soba-cam2",
+      "source": "Stan2_Dnevna soba_cam2.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "stan2-spavaca-soba",
+      "source": "Stan2_Spavaca soba.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "stan2-terasa",
+      "source": "Stan2_Terasa.jpg",
+      "width": 3000,
+      "height": 2250
+    }
+  ],
+  "scandinavian-houses-stavanger": [
+    {
+      "file": "milutin-boligringen-w10",
+      "source": "Milutin Boligringen_W10.jpg",
+      "width": 3000,
+      "height": 1690
+    },
+    {
+      "file": "milutin-boligringen-w6",
+      "source": "Milutin Boligringen_W6.jpg",
+      "width": 3000,
+      "height": 1690
+    },
+    {
+      "file": "milutin-boligringen-1-etasje-stue1",
+      "source": "Milutin_Boligringen_1,Etasje_Stue1.jpg",
+      "width": 3000,
+      "height": 1689
+    },
+    {
+      "file": "milutin-boligringen-1-etasje-stue2",
+      "source": "Milutin_Boligringen_1,Etasje_Stue2.jpg",
+      "width": 3000,
+      "height": 1689
+    },
+    {
+      "file": "milutin-boligringen-2-etasje-stue1",
+      "source": "Milutin_Boligringen_2.Etasje_Stue1.jpg",
+      "width": 3000,
+      "height": 1690
+    },
+    {
+      "file": "milutin-boligringen-2-etasje-stue2",
+      "source": "Milutin_Boligringen_2.Etasje_Stue2.jpg",
+      "width": 3000,
+      "height": 1690
+    },
+    {
+      "file": "cabin-winter",
+      "source": "cabin winter.jpeg",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "infinity-gym-nis": [
+    {
+      "file": "infinity-gym-cam-1",
+      "source": "INFINITY GYM cam_1.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-10",
+      "source": "INFINITY GYM cam_10.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "infinity-gym-cam-11",
+      "source": "INFINITY GYM cam_11.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "infinity-gym-cam-12",
+      "source": "INFINITY GYM cam_12.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "infinity-gym-cam-13",
+      "source": "INFINITY GYM cam_13.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-14",
+      "source": "INFINITY GYM cam_14.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-15",
+      "source": "INFINITY GYM cam_15.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-16",
+      "source": "INFINITY GYM cam_16.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-2",
+      "source": "INFINITY GYM cam_2.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-3",
+      "source": "INFINITY GYM cam_3.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-4",
+      "source": "INFINITY GYM cam_4.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-5",
+      "source": "INFINITY GYM cam_5.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-6",
+      "source": "INFINITY GYM cam_6.jpg",
+      "width": 3000,
+      "height": 1687
+    },
+    {
+      "file": "infinity-gym-cam-7",
+      "source": "INFINITY GYM cam_7.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "infinity-gym-cam-8",
+      "source": "INFINITY GYM cam_8.jpg",
+      "width": 3000,
+      "height": 2250
+    },
+    {
+      "file": "infinity-gym-cam-9",
+      "source": "INFINITY GYM cam_9.jpg",
+      "width": 3000,
+      "height": 2250
+    }
+  ]
+}

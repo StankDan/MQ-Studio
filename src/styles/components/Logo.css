@@ -1,0 +1,26 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: currentColor;
+  line-height: 1;
+}
+.logo__mark {
+  width: auto;
+  height: 2.6rem;
+  flex: none;
+}
+.logo__word {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: -0.42em;
+}
+.logo--stacked {
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.logo--stacked .logo__mark { height: 4.5rem; }
+.logo--stacked .logo__word { font-size: 1rem; }
