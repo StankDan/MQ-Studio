@@ -1,6 +1,7 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { getServiceById, services } from '../data/services';
 import { site } from '../data/site';
+import TeamEmails from './TeamEmails';
 import { ArrowRight } from './Icons';
 import MultiSelect from './MultiSelect';
 import { Lang, useT } from '../i18n';
@@ -42,7 +43,7 @@ function validate(v: Fields, lang: Lang) {
 /**
  * Contact form - submitted in the background to Netlify Forms (form "contact", declared for
  * detection in public/index.html). Netlify forwards each submission by email to the inbox set in
- * the Netlify UI (Forms > Form notifications); the visitor only ever sees site.email.
+ * the Netlify UI (Forms > Form notifications).
  */
 export default function ContactForm({ defaultService = '' }: { defaultService?: string }) {
   const { lang, t } = useT();
@@ -120,7 +121,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
             sr: 'Primili smo vašu poruku i javićemo vam se u najkraćem mogućem roku. Možete nam pisati i direktno na ',
             en: 'We have received your message and will get back to you as soon as possible. You can also email us directly at ',
           })}
-          <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>.
+          <TeamEmails />.
         </p>
         <button type="button" className="btn btn--outline" onClick={() => setStatus('idle')}>
           {t({ sr: 'Pošalji novu poruku', en: 'Send another message' })}
@@ -210,7 +211,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
             sr: 'Poruka nije poslata. Pokušajte ponovo ili nam pišite direktno na ',
             en: 'Your message could not be sent. Please try again or email us directly at ',
           })}
-          <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>.
+          <TeamEmails />.
         </p>
       )}
       <div className="contact-form__footer">

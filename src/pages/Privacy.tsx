@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import { site } from '../data/site';
+import TeamEmails from '../components/TeamEmails';
 import { L, useT } from '../i18n';
 import { useConsent } from '../consent/Consent';
 import '../styles/pages/pages.css';
@@ -17,8 +18,6 @@ const UPDATED: L = { sr: '30. novembar 2026.', en: '30 November 2026' };
 export default function Privacy() {
   const { lang, t, to } = useT();
   const { openSettings } = useConsent();
-  // Renders an email address as a mailto link
-  const mail = (e: string) => <a className="text-link" href={`mailto:${e}`}>{e}</a>;
 
   // Policy sections: heading + body. Serbian version first, English version after ":"
   const sections: { h: string; body: ReactNode }[] = lang === 'sr'
@@ -28,7 +27,7 @@ export default function Privacy() {
           body: (
             <p>
               Rukovalac podacima je MQ Studio, {site.address.full.sr}. Za sva pitanja u vezi sa zaštitom podataka o ličnosti
-              možete nam pisati na {mail(site.email)}.
+              možete nam pisati na <TeamEmails />.
             </p>
           ),
         },
@@ -92,7 +91,7 @@ export default function Privacy() {
                 brisanje, ograničenje obrade, prigovor i prenosivost podataka, kao i pravo da u svakom trenutku povučete pristanak.
               </p>
               <p>
-                Zahtev možete poslati na {mail(site.email)}. Takođe imate pravo da podnesete pritužbu Povereniku za informacije od
+                Zahtev možete poslati na <TeamEmails />. Takođe imate pravo da podnesete pritužbu Povereniku za informacije od
                 javnog značaja i zaštitu podataka o ličnosti (
                 <a className="text-link" href="https://www.poverenik.rs" target="_blank" rel="noopener noreferrer">www.poverenik.rs</a>).
               </p>
@@ -110,7 +109,7 @@ export default function Privacy() {
           body: (
             <p>
               The data controller is MQ Studio, {site.address.full.en}. For any questions about personal data you can write to
-              us at {mail(site.email)}.
+              us at <TeamEmails />.
             </p>
           ),
         },
@@ -173,7 +172,7 @@ export default function Privacy() {
                 its processing, to data portability, and to withdraw your consent at any time.
               </p>
               <p>
-                You can send a request to {mail(site.email)}. You also have the right to lodge a complaint with the Serbian
+                You can send a request to <TeamEmails />. You also have the right to lodge a complaint with the Serbian
                 Commissioner for Information of Public Importance and Personal Data Protection (
                 <a className="text-link" href="https://www.poverenik.rs" target="_blank" rel="noopener noreferrer">www.poverenik.rs</a>).
               </p>

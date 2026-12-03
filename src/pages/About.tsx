@@ -137,7 +137,7 @@ export default function About() {
                   <p className="muted">{m.bio[lang]}</p>
                   <ul className="founder__contacts">
                     <li><a href={m.phoneHref}><Phone /> {m.phone}</a></li>
-                    <li><a href={`mailto:${site.email}`}><Mail /> {site.email}</a></li>
+                    <li><a href={`mailto:${m.email}`}><Mail /> {m.email}</a></li>
                   </ul>
                   <div className="founder__social">
                     <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="social-pill"><LinkedIn /> LinkedIn</a>

@@ -7,6 +7,7 @@ export interface TeamMember {
   bio: L;
   phone: string;
   phoneHref: string;
+  email: string;
   linkedin: string;
   behance: string;
 }
@@ -22,6 +23,7 @@ export const team: TeamMember[] = [
     },
     phone: '+381 64 855 9102',
     phoneHref: 'tel:+381648559102',
+    email: 'milaniskrenov@gmail.com',
     linkedin: 'https://www.linkedin.com/in/milan-iskrenov-939053b8',
     behance: 'https://www.behance.net/milaniskre4249',
   },
@@ -35,6 +37,7 @@ export const team: TeamMember[] = [
     },
     phone: '+381 565 3822',
     phoneHref: 'tel:+3815653822',
+    email: 'markovicmilan87@gmail.com',
     linkedin: 'https://www.linkedin.com/in/milan-markovic-08723733',
     behance: 'https://www.behance.net/milanmarkovic1',
   },

@@ -23,7 +23,7 @@ function readSiteUrl() {
     const m = fs.readFileSync(envFile, 'utf8').match(/^REACT_APP_SITE_URL=(.+)$/m);
     if (m) url = m[1].trim();
   }
-  return (url || 'https://www.mqstudio.co').replace(/\/$/, '');
+  return (url || 'https://mqstudio.co').replace(/\/$/, '');
 }
 
 // Without JavaScript the scroll animations never start - show the content immediately.

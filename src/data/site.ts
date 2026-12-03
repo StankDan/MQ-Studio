@@ -1,6 +1,6 @@
 import type { L } from '../i18n';
 
-export const SITE_URL = (process.env.REACT_APP_SITE_URL || 'https://www.mqstudio.co').replace(/\/$/, '');
+export const SITE_URL = (process.env.REACT_APP_SITE_URL || 'https://mqstudio.co').replace(/\/$/, '');
 
 export const site = {
   name: 'MQ Studio',
@@ -25,12 +25,10 @@ export const site = {
     sr: 'https://maps.google.com/maps?q=43.3163921,21.91726&z=17&hl=sr&output=embed',
     en: 'https://maps.google.com/maps?q=43.3163921,21.91726&z=17&hl=en&output=embed',
   } as L,
-  /** The only email address shown on the site. */
-  email: 'office@mqstudio.co',
   /**
    * Netlify Forms form name. Submissions are stored in Netlify and forwarded by an email
-   * notification set up in the Netlify UI (Forms > Form notifications), so the real inbox
-   * never appears in the site's code.
+   * notification set up in the Netlify UI (Forms > Form notifications). The studio has no
+   * shared address: the site shows each founder's own email (src/data/team.ts).
    */
   formName: 'contact',
 };

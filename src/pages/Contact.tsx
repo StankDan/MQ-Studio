@@ -58,14 +58,13 @@ export default function Contact() {
             <ContactForm defaultService={preselected} key={preselected} />
           </Reveal>
 
-          {/* Right: studio address, email and Behance + phone/socials of each founder */}
+          {/* Right: studio address and Behance + phone/email/socials of each founder */}
           <Reveal as="aside" className="contact-info" delay={0.1}>
             <div className="contact-info__block">
               <h2 className="h-small">Studio</h2>
               <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="contact-info__row">
                 <Pin /> <span>{site.address.street}<br />{site.address.postalCode} {site.address.city}, {t(site.address.country)}</span>
               </a>
-              <a href={`mailto:${site.email}`} className="contact-info__row"><Mail /> <span>{site.email}</span></a>
               <a href={site.behance} target="_blank" rel="noopener noreferrer" className="contact-info__row">
                 <Behance /> <span>behance.net/mqstudio1</span>
               </a>
@@ -74,6 +73,7 @@ export default function Contact() {
               <div className="contact-info__block" key={m.slug}>
                 <h2 className="h-small">{m.name}</h2>
                 <a href={m.phoneHref} className="contact-info__row"><Phone /> <span>{m.phone}</span></a>
+                <a href={`mailto:${m.email}`} className="contact-info__row"><Mail /> <span>{m.email}</span></a>
                 <div className="contact-info__social">
                   <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} - LinkedIn`}><LinkedIn /></a>
                   <a href={m.behance} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} - Behance`}><Behance /></a>

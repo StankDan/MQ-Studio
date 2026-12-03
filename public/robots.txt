@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mqstudio.co/sitemap.xml
+Sitemap: https://mqstudio.co/sitemap.xml

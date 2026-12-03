@@ -65,18 +65,18 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {/* Column 4: address (opens Google Maps), studio email, and phone/socials of each team member */}
+        {/* Column 4: address (opens Google Maps), and phone/email/socials of each team member */}
         <div className="footer-col footer-contact">
           <h3>{t({ sr: 'Kontakt', en: 'Contact' })}</h3>
           <address>
             <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="footer-contact__row">
               <Pin /> <span>{site.address.street}<br />{site.address.postalCode} {site.address.city}, {t(site.address.country)}</span>
             </a>
-            <a href={`mailto:${site.email}`} className="footer-contact__row"><Mail /> {site.email}</a>
             {team.map((m) => (
               <div key={m.slug} className="footer-person">
                 <strong>{m.name}</strong>
                 <a href={m.phoneHref} className="footer-contact__row"><Phone /> {m.phone}</a>
+                <a href={`mailto:${m.email}`} className="footer-contact__row"><Mail /> {m.email}</a>
                 <span className="footer-person__social">
                   <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} - LinkedIn`}><LinkedIn /></a>
                   <a href={m.behance} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} - Behance`}><Behance /></a>

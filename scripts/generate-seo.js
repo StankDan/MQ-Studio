@@ -12,7 +12,7 @@ if (!siteUrl && fs.existsSync(envFile)) {
   const m = fs.readFileSync(envFile, 'utf8').match(/^REACT_APP_SITE_URL=(.+)$/m);
   if (m) siteUrl = m[1].trim();
 }
-siteUrl = (siteUrl || 'https://www.mqstudio.co').replace(/\/$/, '');
+siteUrl = (siteUrl || 'https://mqstudio.co').replace(/\/$/, '');
 
 // Keep in sync with SEGMENTS in src/i18n/index.ts
 const SEG = {
