@@ -1,8 +1,0 @@
-# Only the official address may be visible: the Netlify subdomain permanently
-# redirects every page to the same path on mqstudio.co (301 = search engines
-# drop the netlify.app URL and keep only the official one).
-http://mquadratto.netlify.app/*    https://mqstudio.co/:splat   301!
-https://mquadratto.netlify.app/*   https://mqstudio.co/:splat   301!
-
-# Every page is prerendered to its own HTML file, so only unknown addresses end up here.
-/*    /404.html   404

@@ -44,8 +44,8 @@ export default function Privacy() {
                 obrade je vaš pristanak i preduzimanje radnji pre zaključenja ugovora na vaš zahtev.
               </p>
               <p>
-                Poruka iz forme se prenosi preko usluge Netlify (Netlify, Inc., SAD), koja hostuje ovaj sajt, i prosleđuje
-                se na naš poslovni mejl. Poruke se čuvaju onoliko dugo koliko je potrebno za komunikaciju sa vama, a najduže
+                Sajt se nalazi na serveru kod kompanije GoDaddy, a poruka iz forme se preko usluge Microsoft 365 prosleđuje
+                na naš poslovni mejl. Poruke se čuvaju onoliko dugo koliko je potrebno za komunikaciju sa vama, a najduže
                 dve godine, osim ako nas ne obavezuje ugovor ili zakon.
               </p>
             </>
@@ -132,8 +132,8 @@ export default function Privacy() {
                 consent and taking steps at your request before entering into a contract.
               </p>
               <p>
-                Messages from the form are transmitted through Netlify (Netlify, Inc., USA), which hosts this website, and
-                forwarded to our business inbox. Messages are kept for as long as needed to communicate with you, and no longer
+                This website is hosted on a GoDaddy server, and messages from the form are forwarded to our business inbox through
+                Microsoft 365. Messages are kept for as long as needed to communicate with you, and no longer
                 than two years, unless a contract or the law requires otherwise.
               </p>
             </>

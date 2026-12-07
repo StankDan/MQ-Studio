@@ -1,0 +1,20 @@
+[Unit]
+Description=MQ Studio contact form API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/mqstudio/contact.py
+EnvironmentFile=/etc/mqstudio/contact.env
+# Throwaway user without access to anything else on the server (Glance3D and Nodestrux run here too).
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=128M
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,6 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { getServiceById, services } from '../data/services';
-import { site } from '../data/site';
 import TeamEmails from './TeamEmails';
 import { ArrowRight } from './Icons';
 import MultiSelect from './MultiSelect';
@@ -42,9 +41,8 @@ function validate(v: Fields, lang: Lang) {
 }
 
 /**
- * Contact form - submitted in the background to Netlify Forms (form "contact", declared for
- * detection in public/index.html). Netlify forwards each submission by email to the inbox set in
- * the Netlify UI (Forms > Form notifications).
+ * Contact form - sent in the background to our own server (deploy/contact.py), which checks the
+ * captcha and emails the message.
  */
 export default function ContactForm({ defaultService = '' }: { defaultService?: string }) {
   const { lang, t } = useT();
@@ -69,7 +67,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
   };
   const onBlur = (e: { target: { name: string } }) => setTouched((tc) => ({ ...tc, [e.target.name]: true }));
 
-  // Submit: validate -> focus first invalid field, or send the message to Netlify Forms
+  // Submit: validate -> focus first invalid field, or send the message
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, email: true, phone: true, services: true, message: true });
@@ -83,30 +81,25 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
     const chosen = values.services
       .map((id) => getServiceById(id))
       .filter((s): s is NonNullable<typeof s> => Boolean(s));
-    const dash = '-';
-    const name = values.name.trim();
 
-    // Field names must match the detection form in public/index.html; "subject" sets the notification email subject
-    const data: Record<string, string> = {
-      'form-name': site.formName,
-      subject: `Novi upit / New inquiry: ${chosen.map((c) => c.title.sr).join(', ')} - ${name}`,
-      name,
-      company: values.company.trim() || dash,
+    // Field names must match LIMITS in deploy/contact.py
+    const data = {
+      name: values.name.trim(),
+      company: values.company.trim(),
       email: values.email.trim(),
-      phone: values.phone.trim() || dash,
-      services: chosen.map((c) => `${c.title.sr} / ${c.title.en}`).join(', '),
+      phone: values.phone.trim(),
+      services: chosen.map((c) => c.title.sr).join(', '),
       language: lang.toUpperCase(),
       message: values.message.trim(),
-      'bot-field': '',
-      'g-recaptcha-response': captchaToken,
+      recaptchaToken: captchaToken,
     };
 
     setStatus('sending');
     try {
-      const res = await fetch('/', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('success');

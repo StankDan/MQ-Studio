@@ -25,12 +25,6 @@ export const site = {
     sr: 'https://maps.google.com/maps?q=43.3163921,21.91726&z=17&hl=sr&output=embed',
     en: 'https://maps.google.com/maps?q=43.3163921,21.91726&z=17&hl=en&output=embed',
   } as L,
-  /**
-   * Netlify Forms form name. Submissions are stored in Netlify and forwarded by an email
-   * notification set up in the Netlify UI (Forms > Form notifications). The studio has no
-   * shared address: the site shows each founder's own email (src/data/team.ts).
-   */
-  formName: 'contact',
-  /** reCAPTCHA v2 public key (the env variable overrides it, e.g. Google's test key for local dev). The secret key lives only in Netlify (SITE_RECAPTCHA_SECRET). */
+  /** reCAPTCHA v2 public key (the env variable overrides it, e.g. Google's test key for local dev). The secret key lives only on the server (/etc/mqstudio/contact.env). */
   recaptchaSiteKey: process.env.REACT_APP_RECAPTCHA_SITE_KEY || '6LdiijsuAAAAAOzPY56IPL-DjaK9qA33uoJTnu1-',
 };

@@ -38,7 +38,7 @@ function loadApi(): Promise<void> {
 /**
  * reCAPTCHA v2 checkbox in the page language. Reports the token (null once it expires) through
  * onChange, which must be stable. Tokens are single-use: change resetKey to get a fresh widget.
- * Netlify verifies the token with SITE_RECAPTCHA_SECRET, set only in the Netlify UI.
+ * The server verifies the token (deploy/contact.py).
  */
 export default function Recaptcha({ resetKey, onChange }: { resetKey: number; onChange: (token: string | null) => void }) {
   const host = useRef<HTMLDivElement>(null);

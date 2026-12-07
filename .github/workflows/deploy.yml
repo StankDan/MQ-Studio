@@ -1,0 +1,47 @@
+# Builds the site and copies it to the VPS on every push to main (or by hand from the Actions tab).
+# Repository secrets: SSH_PRIVATE_KEY (/root/mqstudio-deploy-key on the server), SSH_KNOWN_HOSTS (ssh-keyscan output).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519)
+          echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # The key is locked to /var/www/mqstudio on the server (rrsync), so "./" is that folder.
+      # Assets go first, so a page never points to a file that is not there yet.
+      - name: Upload
+        run: |
+          TARGET=mqstudio-deploy@46.252.194.54
+          rsync -rtz build/static/ "$TARGET:static/"
+          rsync -rtz build/images/ "$TARGET:images/"
+          rsync -rtz --delete-after build/ "$TARGET:./"

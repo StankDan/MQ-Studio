@@ -16,7 +16,7 @@ server renderer (`src/prerender.tsx`): full text, title, description, canonical,
 HTML before any JavaScript runs. In the browser, `src/index.tsx` hydrates that HTML.
 
 Each page is written as `build/<path>/index.html` and `build/<path>.html`, plus `build/404.html`, so a refresh or a
-direct link works on any static host without rewrite rules. New pages are picked up automatically from `src/data/`.
+direct link works. New pages are picked up automatically from `src/data/`.
 
 Anything that depends on the browser (localStorage, query string) must be read after mount - see `src/hooks/useMounted.ts` -
 so the prerendered HTML and the first client render stay identical.
@@ -48,9 +48,8 @@ update the privacy policy (`src/pages/Privacy.tsx`).
 ## Before going live
 
 1. In `.env`, set `REACT_APP_SITE_URL` to the real domain (used for canonical tags, Open Graph and the sitemap).
-2. **Contact form** - submitted in the background to **Netlify Forms** (form `contact`; a hidden copy in
-   `public/index.html` lets Netlify detect its fields at deploy time). The site only shows `site.email`
-   (office@mqstudio.co). Where submissions are delivered is set in the Netlify UI, not in code:
-   *Site configuration > Forms*: enable form detection, then *Form notifications > Add notification > Email notification*.
-   The form only works on Netlify (on `npm start` the request fails and the error message is shown).
-3. Hosting: upload the `build` folder to any static host. `public/_redirects` (Netlify) and `public/.htaccess` (Apache) map clean URLs to the prerendered files and serve `404.html` for unknown addresses.
+2. **Contact form** - posts to `/api/contact` on our own server (`deploy/contact.py`): reCAPTCHA check, then an email
+   through Microsoft 365. Settings, including the recipient: `/etc/mqstudio/contact.env` on the server. The form does not
+   work on `npm start`.
+3. **Hosting** - nginx on our own VPS. Every push to `main` is built and published by GitHub Actions
+   (`.github/workflows/deploy.yml`). Changes in `deploy/` are applied by running `sudo bash deploy/setup-server.sh` on the server.
