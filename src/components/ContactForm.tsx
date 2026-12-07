@@ -4,6 +4,7 @@ import { site } from '../data/site';
 import TeamEmails from './TeamEmails';
 import { ArrowRight } from './Icons';
 import MultiSelect from './MultiSelect';
+import Recaptcha from './Recaptcha';
 import { Lang, useT } from '../i18n';
 import '../styles/components/ContactForm.css';
 
@@ -54,8 +55,13 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
   const [status, setStatus] = useState<Status>('idle');
   const [honey, setHoney] = useState(''); // hidden anti-spam field
 
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
+
   // Errors are computed live, but only shown for fields the user has already left (touched)
   const errors = validate(values, lang);
+  // Send stays disabled until every required field is valid and the captcha is solved
+  const canSubmit = !Object.keys(errors).length && Boolean(captchaToken) && status !== 'sending';
   const showError = (k: keyof Fields) => touched[k] && errors[k];
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -73,7 +79,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
       return;
     }
     if (honey) return; // bot
-    if (status === 'sending') return;
+    if (status === 'sending' || !captchaToken) return;
     const chosen = values.services
       .map((id) => getServiceById(id))
       .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -92,6 +98,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
       language: lang.toUpperCase(),
       message: values.message.trim(),
       'bot-field': '',
+      'g-recaptcha-response': captchaToken,
     };
 
     setStatus('sending');
@@ -107,6 +114,7 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
       setTouched({});
     } catch {
       setStatus('error');
+      setCaptchaKey((k) => k + 1); // tokens are single-use: a retry needs a fresh check
     }
   };
 
@@ -205,6 +213,8 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
         </div>
       </div>
 
+      <Recaptcha resetKey={captchaKey} onChange={setCaptchaToken} />
+
       {status === 'error' && (
         <p className="field__error contact-form__error" role="alert">
           {t({
@@ -215,8 +225,13 @@ export default function ContactForm({ defaultService = '' }: { defaultService?: 
         </p>
       )}
       <div className="contact-form__footer">
-        <p className="contact-form__note">{t({ sr: 'Polja označena sa * su obavezna.', en: 'Fields marked with * are required.' })}</p>
-        <button type="submit" className="btn" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+        <p className="contact-form__note" id="cf-submit-hint">
+          {t({
+            sr: 'Popunite polja označena sa * i potvrdite da niste robot.',
+            en: 'Fill in the fields marked with * and confirm you are not a robot.',
+          })}
+        </p>
+        <button type="submit" className="btn" disabled={!canSubmit} aria-describedby="cf-submit-hint" aria-busy={status === 'sending'}>
           {status === 'sending' ? t({ sr: 'Slanje…', en: 'Sending…' }) : <>{t({ sr: 'Pošalji poruku', en: 'Send message' })} <ArrowRight /></>}
         </button>
       </div>

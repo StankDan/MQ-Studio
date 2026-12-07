@@ -13,7 +13,7 @@ function Chevron() {
   );
 }
 
-/** "Cookie settings" modal: explains necessary vs external (Google Maps) cookies. Esc / click outside closes it. */
+/** "Cookie settings" modal: explains necessary vs external (Google Maps, reCAPTCHA) cookies. Esc / click outside closes it. */
 function Settings() {
   const { consent, save, acceptAll, closeSettings } = useConsent();
   const { t } = useT();
@@ -64,8 +64,8 @@ function Settings() {
           </div>
           <p>
             {t({
-              sr: 'Google mapa na stranici Kontakt učitava se sa Google servera. Google može da postavi sopstvene kolačiće i obrađuje podatke u skladu sa svojom politikom privatnosti.',
-              en: 'The Google map on the Contact page is loaded from Google. Google may set its own cookies and process data according to its own privacy policy.',
+              sr: 'Google mapa i reCAPTCHA zaštita forme na stranici Kontakt učitavaju se sa Google servera. Google može da postavi sopstvene kolačiće i obrađuje podatke u skladu sa svojom politikom privatnosti.',
+              en: 'The Google map and the reCAPTCHA form protection on the Contact page are loaded from Google. Google may set its own cookies and process data according to its own privacy policy.',
             })}
           </p>
         </div>
@@ -104,8 +104,8 @@ export default function CookieBanner() {
               <h2 className="cookie-title">{t({ sr: 'Upravljanje kolačićima', en: 'Managing cookies' })}</h2>
               <p className="cookie-text">
                 {t({
-                  sr: 'Koristimo samo kolačiće neophodne za rad sajta. Google mapa na stranici Kontakt može da postavi sopstvene kolačiće. Pogledajte našu ',
-                  en: 'We only use cookies that are necessary for the website to work. The Google map on the Contact page may set its own cookies. See our ',
+                  sr: 'Koristimo samo kolačiće neophodne za rad sajta. Google mapa i reCAPTCHA na stranici Kontakt mogu da postave sopstvene kolačiće. Pogledajte našu ',
+                  en: 'We only use cookies that are necessary for the website to work. The Google map and reCAPTCHA on the Contact page may set their own cookies. See our ',
                 })}
                 <Link to={to('privacy')} className="cookie-link">{t({ sr: 'Politiku privatnosti', en: 'Privacy Policy' })}</Link>
                 {t({ sr: ' za više informacija.', en: ' for more information.' })}

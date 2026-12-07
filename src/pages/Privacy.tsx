@@ -13,7 +13,7 @@ import '../styles/pages/pages.css';
  */
 
 // "Last updated" date - change it whenever the policy text changes
-const UPDATED: L = { sr: '30. novembar 2026.', en: '30 November 2026' };
+const UPDATED: L = { sr: '7. decembar 2026.', en: '7 December 2026' };
 
 export default function Privacy() {
   const { lang, t, to } = useT();
@@ -63,6 +63,12 @@ export default function Privacy() {
                 <strong>Eksterni sadržaj:</strong> Google mapa na stranici Kontakt učitava se sa Google servera. Google pri tome
                 može da postavi sopstvene kolačiće i obrađuje podatke u skladu sa svojom{' '}
                 <a className="text-link" href="https://policies.google.com/privacy?hl=sr" target="_blank" rel="noopener noreferrer">politikom privatnosti</a>.
+              </p>
+              <p>
+                <strong>Zaštita od spama:</strong> kontakt formu štiti Google reCAPTCHA, koja se učitava samo na stranici Kontakt.
+                Google pri tome obrađuje tehničke podatke, kao što su IP adresa, podaci o pretraživaču i uređaju i vaša
+                interakcija sa poljem za potvrdu, i može da postavi kolačiće (na primer _GRECAPTCHA). Pravni osnov je naš
+                legitimni interes da formu zaštitimo od zloupotrebe.
               </p>
               <p>Ne koristimo kolačiće za analitiku ni za marketing.</p>
               <p>
@@ -144,6 +150,12 @@ export default function Privacy() {
               <p>
                 <strong>External content:</strong> the Google map on the Contact page is loaded from Google. Google may set its own cookies and process data according to its{' '}
                 <a className="text-link" href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+              </p>
+              <p>
+                <strong>Spam protection:</strong> the contact form is protected by Google reCAPTCHA, which loads only on the
+                Contact page. Google processes technical data such as your IP address, browser and device information and your
+                interaction with the checkbox, and may set cookies (for example _GRECAPTCHA). The legal basis is our legitimate
+                interest in protecting the form from abuse.
               </p>
               <p>We do not use analytics or marketing cookies.</p>
               <p>

@@ -3,7 +3,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 /**
  * Cookie / storage consent.
  * - necessary: always on (only stores this choice in localStorage)
- * - external: third-party content that sets its own cookies (Google Maps)
+ * - external: third-party content that sets its own cookies (Google Maps, reCAPTCHA)
  */
 export interface ConsentState {
   necessary: true;
